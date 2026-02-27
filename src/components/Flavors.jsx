@@ -1,0 +1,197 @@
+import { motion } from 'framer-motion'
+import { useInView } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { FiShoppingCart, FiPlus } from 'react-icons/fi'
+
+const flavors = [
+  {
+    id: 1,
+    name: 'Classic Fudge',
+    description: 'Dense, ultra-fudgy Belgian dark chocolate with a crackling crust.',
+    price: '₹149',
+    tag: 'Bestseller',
+    image: 'https://images.unsplash.com/photo-1564355808539-22fda35bed7e?w=600&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 2,
+    name: 'Salted Caramel',
+    description: 'Swirls of house-made caramel with fleur de sel on dark chocolate base.',
+    price: '₹169',
+    tag: 'Fan Favourite',
+    image: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=600&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 3,
+    name: 'Nutella Stuffed',
+    description: 'A fudgy brownie hiding a molten Nutella core — pure indulgence.',
+    price: '₹189',
+    tag: 'New',
+    image: 'https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=600&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 4,
+    name: 'Oreo Crunch',
+    description: 'Cream-stuffed Oreos baked into velvety chocolate fudge.',
+    price: '₹179',
+    tag: '',
+    image: 'https://images.unsplash.com/photo-1607920592519-bab2a80efd53?w=600&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 5,
+    name: 'Walnut Espresso',
+    description: 'Cold-brew espresso and toasted walnuts in a deep dark chocolate batter.',
+    price: '₹159',
+    tag: 'Premium',
+    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80',
+  },
+  {
+    id: 6,
+    name: 'White Chocolate Bliss',
+    description: 'Creamy white chocolate chunks in a buttery vanilla brownie.',
+    price: '₹169',
+    tag: '',
+    image: 'https://images.unsplash.com/photo-1612540139150-4d36b25e186b?w=600&auto=format&fit=crop&q=80',
+  },
+]
+
+const tagColors = {
+  Bestseller:     'bg-gold text-dark',
+  'Fan Favourite':'bg-dark-3 border border-gold/40 text-gold',
+  New:            'bg-cream/10 border border-cream/20 text-cream',
+  Premium:        'bg-gold/20 border border-gold/30 text-gold-light',
+}
+
+function FlavorCard({ flavor, index }) {
+  const ref   = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-60px' })
+  const [added, setAdded] = useState(false)
+
+  const handleAdd = () => {
+    setAdded(true)
+    setTimeout(() => setAdded(false), 1800)
+  }
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 50 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}
+      className="group relative bg-dark-2 rounded-2xl overflow-hidden border border-white/5
+                 card-hover cursor-pointer"
+    >
+      {/* Image */}
+      <div className="relative overflow-hidden h-52">
+        <img
+          src={flavor.image}
+          alt={flavor.name}
+          className="w-full h-full object-cover transition-transform duration-700
+                     group-hover:scale-110"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-dark-2 via-transparent to-transparent" />
+
+        {/* Tag */}
+        {flavor.tag && (
+          <span
+            className={`absolute top-3 left-3 text-[10px] font-poppins font-semibold
+                        uppercase tracking-widest px-2.5 py-1 rounded-full
+                        ${tagColors[flavor.tag] ?? 'bg-gold text-dark'}`}
+          >
+            {flavor.tag}
+          </span>
+        )}
+
+        {/* Price badge */}
+        <span className="absolute top-3 right-3 font-playfair text-base font-bold
+                         text-gold bg-dark/70 backdrop-blur-sm px-3 py-1 rounded-full
+                         border border-gold/20">
+          {flavor.price}
+        </span>
+      </div>
+
+      {/* Body */}
+      <div className="p-5">
+        <h3 className="font-playfair text-xl text-cream mb-2">{flavor.name}</h3>
+        <p className="font-poppins text-sm text-cream-dim leading-relaxed mb-5">
+          {flavor.description}
+        </p>
+
+        <motion.button
+          onClick={handleAdd}
+          whileTap={{ scale: 0.96 }}
+          className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl
+                      font-poppins text-sm font-medium transition-all duration-300
+                      ${added
+                        ? 'bg-green-900/40 text-green-400 border border-green-700/40'
+                        : 'bg-gold/10 text-gold border border-gold/20 hover:bg-gold hover:text-dark'
+                      }`}
+        >
+          {added ? (
+            <>Added ✓</>
+          ) : (
+            <>
+              <FiPlus size={15} />
+              Add to Cart
+            </>
+          )}
+        </motion.button>
+      </div>
+
+      {/* Hover glow edge */}
+      <div className="absolute inset-0 rounded-2xl ring-0 group-hover:ring-1
+                      ring-gold/20 transition-all duration-500 pointer-events-none" />
+    </motion.div>
+  )
+}
+
+export default function Flavors() {
+  const headRef  = useRef(null)
+  const headView = useInView(headRef, { once: true })
+
+  return (
+    <section id="flavors" className="py-24 bg-dark relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px]
+                      bg-gold/5 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="section-padding relative z-10">
+        {/* Heading */}
+        <div ref={headRef} className="text-center mb-16">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={headView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5 }}
+            className="font-poppins text-xs tracking-[0.4em] text-gold uppercase mb-3"
+          >
+            Our Creations
+          </motion.p>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            animate={headView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-playfair text-4xl md:text-5xl text-cream"
+          >
+            Signature Flavors
+          </motion.h2>
+          <div className="gold-divider mt-4" />
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={headView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="font-poppins text-cream-dim text-sm max-w-lg mx-auto mt-4 leading-relaxed"
+          >
+            Each brownie is baked in small batches and shipped the same day — no preservatives, just pure flavour.
+          </motion.p>
+        </div>
+
+        {/* Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {flavors.map((flavor, i) => (
+            <FlavorCard key={flavor.id} flavor={flavor} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
