@@ -12,21 +12,25 @@ const features = [
     icon: TbFlame,
     title: 'Freshly Baked Daily',
     desc: 'Every batch is baked fresh each morning. We never serve day-old brownies — ever.',
+    detail: 'Baking starts at 6 AM. Orders placed before noon ship the same day.',
   },
   {
     icon: TbLeaf,
     title: 'Premium Ingredients',
-    desc: 'Belgian couverture chocolate, farm eggs, and unrefined cane sugar — nothing less.',
+    desc: 'Belgian couverture chocolate, free-range farm eggs, and unrefined cane sugar — nothing less.',
+    detail: 'Zero artificial preservatives. Zero synthetic flavours. Ever.',
   },
   {
     icon: TbTruckDelivery,
     title: 'Fast Delivery',
     desc: 'Order by noon and receive your brownies by evening — same-city delivery guaranteed.',
+    detail: 'Temperature-stable packaging keeps brownies fresh for 48 hours.',
   },
   {
     icon: TbGift,
     title: 'Custom Gift Boxes',
-    desc: 'Curated gift boxes for birthdays, anniversaries, and corporate gifting with a personal note.',
+    desc: 'Curated gift boxes for birthdays, anniversaries, and corporate gifting with a handwritten note.',
+    detail: 'Custom ribbon, branding, and bulk discounts available on request.',
   },
 ]
 
@@ -53,7 +57,11 @@ function FeatureCard({ feature, index }) {
       </div>
 
       <h3 className="font-playfair text-xl text-cream mb-3">{feature.title}</h3>
-      <p className="font-poppins text-sm text-cream-dim leading-relaxed">{feature.desc}</p>
+      <p className="font-poppins text-sm text-cream-dim leading-relaxed mb-4">{feature.desc}</p>
+      <div className="flex items-start gap-2 border-t border-white/5 pt-4">
+        <span className="w-1 h-1 bg-gold rounded-full mt-1.5 flex-shrink-0" />
+        <p className="font-poppins text-xs text-gold/70 leading-relaxed italic">{feature.detail}</p>
+      </div>
 
       {/* Number watermark */}
       <span className="absolute bottom-5 right-6 font-playfair text-6xl font-bold
@@ -82,7 +90,7 @@ export default function WhyUs() {
             transition={{ duration: 0.5 }}
             className="font-poppins text-xs tracking-[0.4em] text-gold uppercase mb-3"
           >
-            The BROS Difference
+            The Browni Brothers Difference
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}

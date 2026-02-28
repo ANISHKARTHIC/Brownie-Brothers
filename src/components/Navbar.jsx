@@ -37,11 +37,12 @@ export default function Navbar() {
       >
         <div className="section-padding flex items-center justify-between">
           {/* Logo */}
-          <a href="#home" className="flex flex-col leading-none">
-            <span className="font-playfair text-2xl font-bold text-gradient tracking-wider">
-              BROS
+          <a href="#home" className="flex flex-col leading-none group">
+            <span className="font-playfair text-xl font-bold text-gradient tracking-wide leading-none">
+              Browni Brothers
             </span>
-            <span className="font-poppins text-[9px] tracking-[0.35em] text-cream-dim uppercase mt-0.5">
+            <span className="font-poppins text-[8px] tracking-[0.4em] text-cream-dim uppercase mt-1
+                           group-hover:text-gold transition-colors duration-300">
               Artisan Brownies
             </span>
           </a>

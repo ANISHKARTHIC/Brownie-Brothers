@@ -8,7 +8,9 @@ const flavors = [
     id: 1,
     name: 'Classic Fudge',
     description: 'Dense, ultra-fudgy Belgian dark chocolate with a crackling crust.',
+    highlights: ['70% Valrhona Dark', 'Crinkle Top', 'Fudgy Core'],
     price: '₹149',
+    serves: '1 pc',
     tag: 'Bestseller',
     image: 'https://images.unsplash.com/photo-1564355808539-22fda35bed7e?w=600&auto=format&fit=crop&q=80',
   },
@@ -16,7 +18,9 @@ const flavors = [
     id: 2,
     name: 'Salted Caramel',
     description: 'Swirls of house-made caramel with fleur de sel on dark chocolate base.',
+    highlights: ['Homemade Caramel', 'Fleur de Sel', 'Gooey Centre'],
     price: '₹169',
+    serves: '1 pc',
     tag: 'Fan Favourite',
     image: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=600&auto=format&fit=crop&q=80',
   },
@@ -24,7 +28,9 @@ const flavors = [
     id: 3,
     name: 'Nutella Stuffed',
     description: 'A fudgy brownie hiding a molten Nutella core — pure indulgence.',
+    highlights: ['Molten Nutella Core', 'Double Chocolate', 'Serve Warm'],
     price: '₹189',
+    serves: '1 pc',
     tag: 'New',
     image: 'https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=600&auto=format&fit=crop&q=80',
   },
@@ -32,7 +38,9 @@ const flavors = [
     id: 4,
     name: 'Oreo Crunch',
     description: 'Cream-stuffed Oreos baked into velvety chocolate fudge.',
+    highlights: ['Double-Stuffed Oreo', 'Crispy Top', 'Extra Fudge'],
     price: '₹179',
+    serves: '1 pc',
     tag: '',
     image: 'https://images.unsplash.com/photo-1607920592519-bab2a80efd53?w=600&auto=format&fit=crop&q=80',
   },
@@ -40,7 +48,9 @@ const flavors = [
     id: 5,
     name: 'Walnut Espresso',
     description: 'Cold-brew espresso and toasted walnuts in a deep dark chocolate batter.',
+    highlights: ['Cold-Brew Espresso', 'Toasted Walnuts', 'Intense Cocoa'],
     price: '₹159',
+    serves: '1 pc',
     tag: 'Premium',
     image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80',
   },
@@ -48,7 +58,9 @@ const flavors = [
     id: 6,
     name: 'White Chocolate Bliss',
     description: 'Creamy white chocolate chunks in a buttery vanilla brownie.',
+    highlights: ['Belgian White Choc', 'Vanilla Bean', 'Butterscotch Base'],
     price: '₹169',
+    serves: '1 pc',
     tag: '',
     image: 'https://images.unsplash.com/photo-1612540139150-4d36b25e186b?w=600&auto=format&fit=crop&q=80',
   },
@@ -112,10 +124,28 @@ function FlavorCard({ flavor, index }) {
 
       {/* Body */}
       <div className="p-5">
-        <h3 className="font-playfair text-xl text-cream mb-2">{flavor.name}</h3>
-        <p className="font-poppins text-sm text-cream-dim leading-relaxed mb-5">
+        <div className="flex items-start justify-between gap-2 mb-2">
+          <h3 className="font-playfair text-xl text-cream">{flavor.name}</h3>
+          <span className="font-poppins text-[10px] text-cream-dim/50 mt-1 flex-shrink-0">
+            {flavor.serves}
+          </span>
+        </div>
+        <p className="font-poppins text-sm text-cream-dim leading-relaxed mb-4">
           {flavor.description}
         </p>
+
+        {/* Ingredient highlights */}
+        <div className="flex flex-wrap gap-1.5 mb-5">
+          {flavor.highlights.map((h) => (
+            <span
+              key={h}
+              className="font-poppins text-[10px] bg-gold/8 border border-gold/15
+                         text-gold/70 px-2 py-0.5 rounded-full tracking-wide"
+            >
+              {h}
+            </span>
+          ))}
+        </div>
 
         <motion.button
           onClick={handleAdd}

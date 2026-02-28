@@ -89,7 +89,7 @@ export default function Gallery() {
             transition={{ duration: 0.5 }}
             className="font-poppins text-xs tracking-[0.4em] text-gold uppercase mb-3"
           >
-            @brosbrownies
+            @brownibrothers
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -132,7 +132,7 @@ export default function Gallery() {
             className="btn-outline text-sm inline-flex items-center gap-2"
           >
             <FiInstagram size={16} />
-            Follow @brosbrownies
+            Follow @brownibrothers
           </a>
         </motion.div>
       </div>

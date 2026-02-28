@@ -8,8 +8,8 @@ import {
 import { FiMail, FiPhone, FiMapPin } from 'react-icons/fi'
 
 const socials = [
-  { icon: FaInstagram, href: 'https://instagram.com', label: 'Instagram' },
-  { icon: FaWhatsapp,  href: 'https://wa.me/1234567890', label: 'WhatsApp' },
+  { icon: FaInstagram, href: 'https://instagram.com/_', label: 'Instagram' },
+  { icon: FaWhatsapp,  href: 'https://wa.me/6369586004', label: 'WhatsApp' },
   { icon: FaFacebookF, href: 'https://facebook.com', label: 'Facebook' },
   { icon: FaTwitter,   href: 'https://twitter.com', label: 'Twitter' },
 ]
@@ -30,8 +30,8 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="mb-4">
-              <span className="font-playfair text-3xl font-bold text-gradient">BROS</span>
-              <p className="font-poppins text-[9px] tracking-[0.35em] text-cream-dim uppercase mt-0.5">
+              <span className="font-playfair text-2xl font-bold text-gradient leading-tight">Browni Brothers</span>
+              <p className="font-poppins text-[9px] tracking-[0.35em] text-cream-dim uppercase mt-1">
                 Artisan Brownies
               </p>
             </div>
@@ -91,7 +91,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <FiMail size={15} className="text-gold mt-0.5 flex-shrink-0" />
-                <p className="font-poppins text-sm text-cream-dim">hello@brosbrownies.in</p>
+                <p className="font-poppins text-sm text-cream-dim">hello@brownibrothers.in</p>
               </li>
               <li className="flex items-start gap-3">
                 <FiMapPin size={15} className="text-gold mt-0.5 flex-shrink-0" />
@@ -110,7 +110,7 @@ export default function Footer() {
               Skip the queue. Place your order on WhatsApp and get a confirmation within minutes.
             </p>
             <motion.a
-              href="https://wa.me/1234567890?text=Hi!%20I%27d%20like%20to%20order%20some%20BROS%20brownies."
+              href="https://wa.me/1234567890?text=Hi!%20I%27d%20like%20to%20order%20from%20Browni%20Brothers!"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.04 }}
@@ -132,7 +132,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-3">
           <p className="font-poppins text-xs text-cream-dim/50">
-            © {new Date().getFullYear()} BROS Artisan Brownies. All rights reserved.
+            © {new Date().getFullYear()} Browni Brothers. All rights reserved.
           </p>
           <div className="flex gap-5">
             {['Privacy Policy', 'Terms of Service', 'Refund Policy'].map((item) => (

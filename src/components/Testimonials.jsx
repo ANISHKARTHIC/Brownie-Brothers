@@ -17,7 +17,7 @@ const testimonials = [
     name: 'Rohan Mehta',
     location: 'Delhi',
     rating: 5,
-    text: 'Got the gift box for my wife\'s birthday — she literally cried. The packaging was gorgeous and every brownie was fresh and fudgy. BROS is our go-to.',
+    text: 'Got the gift box for my wife\'s birthday — she literally cried. The packaging was gorgeous and every brownie was fresh and fudgy. Browni Brothers is our forever go-to.',
     avatar: 'https://i.pravatar.cc/80?img=60',
   },
   {
@@ -33,7 +33,7 @@ const testimonials = [
     name: 'Arjun Nair',
     location: 'Hyderabad',
     rating: 5,
-    text: 'I\'ve tried many premium bakery brands but BROS stands out. You can taste the quality of the chocolate in every bite. Highly recommend the Classic Fudge.',
+    text: 'I\'ve tried many premium bakery brands but Browni Brothers stands out. You can taste the quality of the chocolate in every bite. The Classic Fudge is unmatched.',
     avatar: 'https://i.pravatar.cc/80?img=55',
   },
   {

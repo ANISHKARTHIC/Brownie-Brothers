@@ -1,7 +1,9 @@
 import Navbar       from './components/Navbar'
 import Hero         from './components/Hero'
+import Marquee      from './components/Marquee'
 import Flavors      from './components/Flavors'
 import WhyUs        from './components/WhyUs'
+import Process      from './components/Process'
 import PromoBanner  from './components/PromoBanner'
 import Testimonials from './components/Testimonials'
 import Gallery      from './components/Gallery'
@@ -13,8 +15,11 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
+        <Marquee />
         <Flavors />
+        <Marquee reverse />
         <WhyUs />
+        <Process />
         <PromoBanner />
         <Testimonials />
         <Gallery />

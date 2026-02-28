@@ -101,7 +101,7 @@ export default function PromoBanner() {
           transition={{ duration: 0.5, delay: 0.25 }}
           className="font-poppins text-sm text-cream-dim mb-10 leading-relaxed"
         >
-          Use code <span className="text-gold font-semibold">BROS20</span> at checkout.
+          Use code <span className="text-gold font-semibold tracking-widest">BB20</span> at checkout.
           Offer ends when the timer hits zero.
         </motion.p>
 
@@ -121,7 +121,7 @@ export default function PromoBanner() {
 
         {!expired ? (
           <motion.a
-            href="https://wa.me/1234567890?text=Hi!%20I%20want%20to%20order%20brownies%20with%20code%20BROS20"
+            href="https://wa.me/1234567890?text=Hi!%20I%20want%20to%20order%20from%20Browni%20Brothers%20with%20code%20BB20"
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, y: 10 }}
