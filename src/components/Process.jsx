@@ -15,7 +15,7 @@ const steps = [
     icon: TbChefHat,
     step: '02',
     title: 'We Bake Fresh',
-    desc: 'Your brownies are baked in a dedicated fresh batch — never reheated, never pre-made. Belgian chocolate, quality butter, love.',
+    desc: 'Your treats are baked in a dedicated fresh batch — never reheated, never pre-made. Belgian chocolate, quality butter, love.',
     color: 'from-gold/15 to-gold/5',
   },
   {

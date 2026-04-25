@@ -5,7 +5,7 @@ import { FaWhatsapp } from 'react-icons/fa'
 
 const navLinks = [
   { label: 'Home',       href: '#home' },
-  { label: 'Flavors',    href: '#flavors' },
+  { label: 'Menu',       href: '#flavors' },
   { label: 'Why Us',     href: '#why-us' },
   { label: 'Gallery',    href: '#gallery' },
   { label: 'Reviews',    href: '#testimonials' },
@@ -43,7 +43,7 @@ export default function Navbar() {
             </span>
             <span className="font-poppins text-[8px] tracking-[0.4em] text-cream-dim uppercase mt-1
                            group-hover:text-gold transition-colors duration-300">
-              Artisan Brownies
+              Artisan Bakes
             </span>
           </a>
 

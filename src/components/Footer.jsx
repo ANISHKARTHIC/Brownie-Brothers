@@ -16,7 +16,7 @@ const socials = [
 
 const quickLinks = [
   { label: 'Home',     href: '#home' },
-  { label: 'Flavors',  href: '#flavors' },
+  { label: 'Menu',     href: '#flavors' },
   { label: 'Why Us',   href: '#why-us' },
   { label: 'Gallery',  href: '#gallery' },
   { label: 'Reviews',  href: '#testimonials' },
@@ -32,11 +32,11 @@ export default function Footer() {
             <div className="mb-4">
               <span className="font-playfair text-2xl font-bold text-gradient leading-tight">Browni Brothers</span>
               <p className="font-poppins text-[9px] tracking-[0.35em] text-cream-dim uppercase mt-1">
-                Artisan Brownies
+                Artisan Bakes
               </p>
             </div>
             <p className="font-poppins text-sm text-cream-dim leading-relaxed mb-6">
-              Small-batch brownies crafted with love, Belgian chocolate, and nothing artificial. 
+              Small-batch treats crafted with love, Belgian chocolate, and nothing artificial. 
               Because you deserve better than store-bought.
             </p>
 

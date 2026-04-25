@@ -3,9 +3,11 @@ import { useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { FiShoppingCart, FiPlus } from 'react-icons/fi'
 
-const flavors = [
+const products = [
+  // Brownies
   {
     id: 1,
+    category: 'Brownies',
     name: 'Classic Fudge',
     description: 'Dense, ultra-fudgy Belgian dark chocolate with a crackling crust.',
     highlights: ['70% Valrhona Dark', 'Crinkle Top', 'Fudgy Core'],
@@ -16,6 +18,7 @@ const flavors = [
   },
   {
     id: 2,
+    category: 'Brownies',
     name: 'Salted Caramel',
     description: 'Swirls of house-made caramel with fleur de sel on dark chocolate base.',
     highlights: ['Homemade Caramel', 'Fleur de Sel', 'Gooey Centre'],
@@ -26,6 +29,7 @@ const flavors = [
   },
   {
     id: 3,
+    category: 'Brownies',
     name: 'Nutella Stuffed',
     description: 'A fudgy brownie hiding a molten Nutella core — pure indulgence.',
     highlights: ['Molten Nutella Core', 'Double Chocolate', 'Serve Warm'],
@@ -34,35 +38,40 @@ const flavors = [
     tag: 'New',
     image: 'https://images.unsplash.com/photo-1548365328-8c6db3220e4c?w=600&auto=format&fit=crop&q=80',
   },
+  // Cookies
   {
     id: 4,
-    name: 'Oreo Crunch',
-    description: 'Cream-stuffed Oreos baked into velvety chocolate fudge.',
-    highlights: ['Double-Stuffed Oreo', 'Crispy Top', 'Extra Fudge'],
-    price: '₹179',
+    category: 'Cookies',
+    name: 'Choc Chunk Cookie',
+    description: 'Giant New York style cookie loaded with Belgian chocolate chunks.',
+    highlights: ['Crispy Edges', 'Chewy Center', 'Sea Salt'],
+    price: '₹129',
     serves: '1 pc',
-    tag: '',
-    image: 'https://images.unsplash.com/photo-1607920592519-bab2a80efd53?w=600&auto=format&fit=crop&q=80',
+    tag: 'Bestseller',
+    image: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600&auto=format&fit=crop&q=80',
   },
   {
     id: 5,
-    name: 'Walnut Espresso',
-    description: 'Cold-brew espresso and toasted walnuts in a deep dark chocolate batter.',
-    highlights: ['Cold-Brew Espresso', 'Toasted Walnuts', 'Intense Cocoa'],
-    price: '₹159',
+    category: 'Cookies',
+    name: 'Red Velvet Macadamia',
+    description: 'Vibrant red velvet cookie dough mixed with white chocolate and macadamia nuts.',
+    highlights: ['White Choc Chips', 'Macadamia Nuts', 'Soft Baked'],
+    price: '₹149',
     serves: '1 pc',
     tag: 'Premium',
-    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&auto=format&fit=crop&q=80',
   },
+  // Blondies
   {
     id: 6,
-    name: 'White Chocolate Bliss',
-    description: 'Creamy white chocolate chunks in a buttery vanilla brownie.',
-    highlights: ['Belgian White Choc', 'Vanilla Bean', 'Butterscotch Base'],
-    price: '₹169',
+    category: 'Blondies',
+    name: 'Biscoff Blondie',
+    description: 'Brown butter blondie swirled with Lotus Biscoff spread and crushed biscuits.',
+    highlights: ['Brown Butter', 'Lotus Biscoff', 'Fudgy Texture'],
+    price: '₹179',
     serves: '1 pc',
-    tag: '',
-    image: 'https://images.unsplash.com/photo-1612540139150-4d36b25e186b?w=600&auto=format&fit=crop&q=80',
+    tag: 'New',
+    image: 'https://images.unsplash.com/photo-1614081977797-e85fe3d5a7d6?w=600&auto=format&fit=crop&q=80',
   },
 ]
 
@@ -178,6 +187,13 @@ function FlavorCard({ flavor, index }) {
 export default function Flavors() {
   const headRef  = useRef(null)
   const headView = useInView(headRef, { once: true })
+  const [activeCategory, setActiveCategory] = useState('All')
+
+  const categories = ['All', 'Brownies', 'Cookies', 'Blondies']
+  
+  const filteredProducts = activeCategory === 'All' 
+    ? products 
+    : products.filter(p => p.category === activeCategory)
 
   return (
     <section id="flavors" className="py-24 bg-dark relative overflow-hidden">
@@ -187,7 +203,7 @@ export default function Flavors() {
 
       <div className="section-padding relative z-10">
         {/* Heading */}
-        <div ref={headRef} className="text-center mb-16">
+        <div ref={headRef} className="text-center mb-10">
           <motion.p
             initial={{ opacity: 0 }}
             animate={headView ? { opacity: 1 } : {}}
@@ -202,7 +218,7 @@ export default function Flavors() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-playfair text-4xl md:text-5xl text-cream"
           >
-            Signature Flavors
+            Signature Treats
           </motion.h2>
           <div className="gold-divider mt-4" />
           <motion.p
@@ -211,16 +227,35 @@ export default function Flavors() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="font-poppins text-cream-dim text-sm max-w-lg mx-auto mt-4 leading-relaxed"
           >
-            Each brownie is baked in small batches and shipped the same day — no preservatives, just pure flavour.
+            Each treat is baked in small batches and shipped the same day — no preservatives, just pure flavour.
           </motion.p>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {flavors.map((flavor, i) => (
-            <FlavorCard key={flavor.id} flavor={flavor} index={i} />
+        {/* Category Filter */}
+        <div className="flex flex-wrap justify-center gap-4 mb-12">
+          {categories.map((category) => (
+            <button
+              key={category}
+              onClick={() => setActiveCategory(category)}
+              className={`px-6 py-2 rounded-full font-poppins text-sm transition-all duration-300 border
+                ${activeCategory === category 
+                  ? 'bg-gold text-dark border-gold' 
+                  : 'bg-transparent text-cream border-white/10 hover:border-gold/50 hover:text-gold'}`}
+            >
+              {category}
+            </button>
           ))}
         </div>
+
+        {/* Grid */}
+        <motion.div 
+          layout
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {filteredProducts.map((flavor, i) => (
+            <FlavorCard key={flavor.id} flavor={flavor} index={i} />
+          ))}
+        </motion.div>
       </div>
     </section>
   )

@@ -11,7 +11,7 @@ const features = [
   {
     icon: TbFlame,
     title: 'Freshly Baked Daily',
-    desc: 'Every batch is baked fresh each morning. We never serve day-old brownies — ever.',
+    desc: 'Every batch is baked fresh each morning. We never serve day-old treats — ever.',
     detail: 'Baking starts at 6 AM. Orders placed before noon ship the same day.',
   },
   {
@@ -23,8 +23,8 @@ const features = [
   {
     icon: TbTruckDelivery,
     title: 'Fast Delivery',
-    desc: 'Order by noon and receive your brownies by evening — same-city delivery guaranteed.',
-    detail: 'Temperature-stable packaging keeps brownies fresh for 48 hours.',
+    desc: 'Order by noon and receive your bakes by evening — same-city delivery guaranteed.',
+    detail: 'Temperature-stable packaging keeps our treats fresh for 48 hours.',
   },
   {
     icon: TbGift,

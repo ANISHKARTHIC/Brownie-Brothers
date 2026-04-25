@@ -9,7 +9,7 @@ const testimonials = [
     name: 'Ananya Sharma',
     location: 'Mumbai',
     rating: 5,
-    text: 'Absolutely life-changing brownies. The Salted Caramel one had me ordering a second box the very next day. Perfect texture, not too sweet, just insanely good.',
+    text: 'Absolutely life-changing bakes. The Salted Caramel brownie had me ordering a second box the very next day. Perfect texture, not too sweet, just insanely good.',
     avatar: 'https://i.pravatar.cc/80?img=47',
   },
   {
@@ -17,7 +17,7 @@ const testimonials = [
     name: 'Rohan Mehta',
     location: 'Delhi',
     rating: 5,
-    text: 'Got the gift box for my wife\'s birthday — she literally cried. The packaging was gorgeous and every brownie was fresh and fudgy. Browni Brothers is our forever go-to.',
+    text: 'Got the gift box for my wife\'s birthday — she literally cried. The packaging was gorgeous and every treat was fresh and fudgy. Browni Brothers is our forever go-to.',
     avatar: 'https://i.pravatar.cc/80?img=60',
   },
   {
@@ -25,7 +25,7 @@ const testimonials = [
     name: 'Priya Kapoor',
     location: 'Bangalore',
     rating: 5,
-    text: 'Ordered the Nutella Stuffed and Walnut Espresso. Both were phenomenal. The molten Nutella core is no joke. Delivery was on time and still warm!',
+    text: 'Ordered the Nutella Stuffed and Choc Chunk Cookie. Both were phenomenal. The molten Nutella core is no joke. Delivery was on time and still warm!',
     avatar: 'https://i.pravatar.cc/80?img=25',
   },
   {
@@ -33,7 +33,7 @@ const testimonials = [
     name: 'Arjun Nair',
     location: 'Hyderabad',
     rating: 5,
-    text: 'I\'ve tried many premium bakery brands but Browni Brothers stands out. You can taste the quality of the chocolate in every bite. The Classic Fudge is unmatched.',
+    text: 'I\'ve tried many premium bakery brands but Browni Brothers stands out. You can taste the quality of the chocolate in every bite. The Biscoff Blondie is unmatched.',
     avatar: 'https://i.pravatar.cc/80?img=55',
   },
   {

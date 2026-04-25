@@ -129,7 +129,7 @@ export default function Hero() {
         {/* Headline — word by word reveal */}
         <h1 className="font-playfair text-5xl sm:text-6xl md:text-7xl lg:text-8xl
                        leading-[1.1] text-cream mb-6">
-          <AnimatedWords words={['Handcrafted', 'Brownies']} delayStart={0.3} />
+          <AnimatedWords words={['Handcrafted', 'Treats']} delayStart={0.3} />
           <br />
           <AnimatedWords
             words={['That', 'Melt']}
